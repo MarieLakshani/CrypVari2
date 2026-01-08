@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrypVeri - Product Authenticity Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>CrypVeri</span>
+            </div>
+            <button class="close-btn" id="closeSidebar">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="brands">
+                <i class="fas fa-building"></i>
+                <span>Brands</span>
+            </a>
+            <a href="#" class="nav-item" data-page="products">
+                <i class="fas fa-box"></i>
+                <span>Products</span>
+            </a>
+            <a href="#" class="nav-item" data-page="qrlogs">
+                <i class="fas fa-receipt"></i>
+                <span>QR Logs</span>
+            </a>
+            <a href="#" class="nav-item" data-page="analytics">
+                <i class="fas fa-chart-line"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="#" class="nav-item" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=CrypVeri" alt="User Avatar" class="avatar-small">
+                <div class="user-details">
+                    <p class="user-name">John Brand</p>
+                    <p class="user-role">Brand Manager</p>
+                </div>
+            </div>
+            <button class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Mobile Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Navigation Bar -->
+        <header class="top-nav">
+            <div class="nav-left">
+                <button class="hamburger-btn" id="hamburgerBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            </div>
+            <div class="nav-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Search...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-menu">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=CrypVeri" alt="User Avatar" class="avatar-large">
+                    <button class="dropdown-toggle" id="userMenuToggle">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-menu" id="userDropdown">
+                        <a href="#">Profile</a>
+                        <a href="#">Account Settings</a>
+                        <a href="#">Help & Support</a>
+                        <hr>
+                        <a href="#">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content Container -->
+        <div class="content-wrapper">
+            <!-- Dashboard Page -->
+            <section id="dashboard-page" class="page active">
+                <div class="dashboard-header">
+                    <h2>Welcome back, John</h2>
+                    <p class="text-muted">Here's what's happening with your products today.</p>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Total Brands</p>
+                            <h3 class="kpi-value">24</h3>
+                            <p class="kpi-change"><span class="positive">↑ 2</span> this month</p>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Total Products</p>
+                            <h3 class="kpi-value">1,247</h3>
+                            <p class="kpi-change"><span class="positive">↑ 156</span> this month</p>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Total QR Scans</p>
+                            <h3 class="kpi-value">18,540</h3>
+                            <p class="kpi-change"><span class="positive">↑ 3,200</span> this month</p>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <p class="kpi-label">Fraud Detected</p>
+                            <h3 class="kpi-value">12</h3>
+                            <p class="kpi-change"><span class="negative">↑ 2</span> this month</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="section-container">
+                    <div class="section-header">
+                        <h3>Recent QR Scan Activity</h3>
+                        <a href="#" class="link-primary">View All</a>
+                    </div>
+
+                    <div class="activity-list">
+                        <div class="activity-item genuine">
+                            <div class="activity-status">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p class="activity-product">Nike Air Max 90</p>
+                                <p class="activity-time">Scanned 2 hours ago • New York, USA</p>
+                            </div>
+                            <span class="badge genuine">Genuine</span>
+                        </div>
+
+                        <div class="activity-item genuine">
+                            <div class="activity-status">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p class="activity-product">Apple iPhone 15 Pro</p>
+                                <p class="activity-time">Scanned 4 hours ago • London, UK</p>
+                            </div>
+                            <span class="badge genuine">Genuine</span>
+                        </div>
+
+                        <div class="activity-item fraud">
+                            <div class="activity-status">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p class="activity-product">Samsung Galaxy S24</p>
+                                <p class="activity-time">Scanned 6 hours ago • Mumbai, India</p>
+                            </div>
+                            <span class="badge fraud">Duplicate/Fraud</span>
+                        </div>
+
+                        <div class="activity-item genuine">
+                            <div class="activity-status">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p class="activity-product">Canon EOS R5</p>
+                                <p class="activity-time">Scanned 8 hours ago • Tokyo, Japan</p>
+                            </div>
+                            <span class="badge genuine">Genuine</span>
+                        </div>
+
+                        <div class="activity-item fraud">
+                            <div class="activity-status">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p class="activity-product">Rolex Submariner</p>
+                                <p class="activity-time">Scanned 10 hours ago • Dubai, UAE</p>
+                            </div>
+                            <span class="badge fraud">Duplicate/Fraud</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Brands Page -->
+            <section id="brands-page" class="page">
+                <div class="page-header">
+                    <h2>Brands</h2>
+                    <button class="btn-primary">
+                        <i class="fas fa-plus"></i>
+                        <span>Add Brand</span>
+                    </button>
+                </div>
+
+                <div class="section-container">
+                    <div class="table-controls">
+                        <div class="search-box-table">
+                            <input type="text" placeholder="Search brands...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <select class="filter-select">
+                            <option>All Status</option>
+                            <option>Active</option>
+                            <option>Inactive</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Brand Name</th>
+                                    <th>Number of Products</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="brand-name">
+                                        <div class="brand-logo">N</div>
+                                        <span>Nike</span>
+                                    </td>
+                                    <td>142</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td class="actions">
+                                        <button class="btn-icon" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="brand-name">
+                                        <div class="brand-logo">A</div>
+                                        <span>Apple</span>
+                                    </td>
+                                    <td>287</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td class="actions">
+                                        <button class="btn-icon" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="brand-name">
+                                        <div class="brand-logo">S</div>
+                                        <span>Samsung</span>
+                                    </td>
+                                    <td>215</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td class="actions">
+                                        <button class="btn-icon" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="brand-name">
+                                        <div class="brand-logo">L</div>
+                                        <span>Louis Vuitton</span>
+                                    </td>
+                                    <td>89</td>
+                                    <td><span class="status-badge inactive">Inactive</span></td>
+                                    <td class="actions">
+                                        <button class="btn-icon" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="brand-name">
+                                        <div class="brand-logo">R</div>
+                                        <span>Rolex</span>
+                                    </td>
+                                    <td>54</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td class="actions">
+                                        <button class="btn-icon" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination">
+                        <button class="pagination-btn active">1</button>
+                        <button class="pagination-btn">2</button>
+                        <button class="pagination-btn">3</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Page -->
+            <section id="products-page" class="page">
+                <div class="page-header">
+                    <h2>Products</h2>
+                    <button class="btn-primary">
+                        <i class="fas fa-plus"></i>
+                        <span>Add Product</span>
+                    </button>
+                </div>
+
+                <div class="section-container">
+                    <div class="table-controls">
+                        <div class="search-box-table">
+                            <input type="text" placeholder="Search products...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <select class="filter-select">
+                            <option>All Status</option>
+                            <option>Active</option>
+                            <option>Inactive</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Product Name</th>
+                                    <th>Brand</th>
+                                    <th>QR Codes Generated</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Air Max 90</td>
+                                    <td>Nike</td>
+                                    <td>1,245</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td class="actions">
+                                        <button class="btn-icon" title="View QR">
+                                            <i class="fas fa-qrcode"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>iPhone 15 Pro</td>
+                                    <td>Apple</td>
+                                    <td>3,456</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td class="actions">
+                                        <button class="btn-icon" title="View QR">
+                                            <i class="fas fa-qrcode"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Galaxy S24</td>
+                                    <td>Samsung</td>
+                                    <td>2,145</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td class="actions">
+                                        <button class="btn-icon" title="View QR">
+                                            <i class="fas fa-qrcode"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>EOS R5</td>
+                                    <td>Canon</td>
+                                    <td>567</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td class="actions">
+                                        <button class="btn-icon" title="View QR">
+                                            <i class="fas fa-qrcode"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Submariner Watch</td>
+                                    <td>Rolex</td>
+                                    <td>234</td>
+                                    <td><span class="status-badge inactive">Inactive</span></td>
+                                    <td class="actions">
+                                        <button class="btn-icon" title="View QR">
+                                            <i class="fas fa-qrcode"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination">
+                        <button class="pagination-btn active">1</button>
+                        <button class="pagination-btn">2</button>
+                        <button class="pagination-btn">3</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QR Logs Page -->
+            <section id="qrlogs-page" class="page">
+                <div class="page-header">
+                    <h2>QR Scan Logs</h2>
+                    <button class="btn-primary">
+                        <i class="fas fa-download"></i>
+                        <span>Export</span>
+                    </button>
+                </div>
+
+                <div class="section-container">
+                    <div class="table-controls">
+                        <div class="search-box-table">
+                            <input type="text" placeholder="Search logs...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <select class="filter-select">
+                            <option>All Status</option>
+                            <option>Genuine</option>
+                            <option>Duplicate/Fraud</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Scan Status</th>
+                                    <th>Location</th>
+                                    <th>Timestamp</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Nike Air Max 90</td>
+                                    <td><span class="status-badge genuine">Genuine</span></td>
+                                    <td>New York, USA</td>
+                                    <td>Dec 16, 2025 2:30 PM</td>
+                                    <td><button class="btn-link">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Apple iPhone 15 Pro</td>
+                                    <td><span class="status-badge genuine">Genuine</span></td>
+                                    <td>London, UK</td>
+                                    <td>Dec 16, 2025 10:15 AM</td>
+                                    <td><button class="btn-link">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Samsung Galaxy S24</td>
+                                    <td><span class="status-badge fraud">Duplicate/Fraud</span></td>
+                                    <td>Mumbai, India</td>
+                                    <td>Dec 16, 2025 8:45 AM</td>
+                                    <td><button class="btn-link">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Canon EOS R5</td>
+                                    <td><span class="status-badge genuine">Genuine</span></td>
+                                    <td>Tokyo, Japan</td>
+                                    <td>Dec 15, 2025 11:20 PM</td>
+                                    <td><button class="btn-link">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Rolex Submariner</td>
+                                    <td><span class="status-badge fraud">Duplicate/Fraud</span></td>
+                                    <td>Dubai, UAE</td>
+                                    <td>Dec 15, 2025 9:30 PM</td>
+                                    <td><button class="btn-link">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Nike Air Max 90</td>
+                                    <td><span class="status-badge genuine">Genuine</span></td>
+                                    <td>Sydney, Australia</td>
+                                    <td>Dec 15, 2025 5:15 PM</td>
+                                    <td><button class="btn-link">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Apple iPhone 15 Pro</td>
+                                    <td><span class="status-badge genuine">Genuine</span></td>
+                                    <td>Paris, France</td>
+                                    <td>Dec 15, 2025 1:40 PM</td>
+                                    <td><button class="btn-link">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Samsung Galaxy S24</td>
+                                    <td><span class="status-badge fraud">Duplicate/Fraud</span></td>
+                                    <td>São Paulo, Brazil</td>
+                                    <td>Dec 15, 2025 11:00 AM</td>
+                                    <td><button class="btn-link">View</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination">
+                        <button class="pagination-btn active">1</button>
+                        <button class="pagination-btn">2</button>
+                        <button class="pagination-btn">3</button>
+                        <button class="pagination-btn">4</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Page -->
+            <section id="analytics-page" class="page">
+                <div class="page-header">
+                    <h2>Analytics</h2>
+                </div>
+
+                <div class="analytics-grid">
+                    <!-- Scan Trends Chart -->
+                    <div class="analytics-card full-width">
+                        <h3>Scan Trends - Last 7 Days</h3>
+                        <div class="chart-container">
+                            <div class="simple-chart">
+                                <div class="chart-bar">
+                                    <div class="bar" style="height: 65%;" title="Mon: 1,245"></div>
+                                    <span class="bar-label">Mon</span>
+                                </div>
+                                <div class="chart-bar">
+                                    <div class="bar" style="height: 78%;" title="Tue: 2,340"></div>
+                                    <span class="bar-label">Tue</span>
+                                </div>
+                                <div class="chart-bar">
+                                    <div class="bar" style="height: 85%;" title="Wed: 2,560"></div>
+                                    <span class="bar-label">Wed</span>
+                                </div>
+                                <div class="chart-bar">
+                                    <div class="bar" style="height: 72%;" title="Thu: 2,150"></div>
+                                    <span class="bar-label">Thu</span>
+                                </div>
+                                <div class="chart-bar">
+                                    <div class="bar" style="height: 90%;" title="Fri: 2,890"></div>
+                                    <span class="bar-label">Fri</span>
+                                </div>
+                                <div class="chart-bar">
+                                    <div class="bar" style="height: 45%;" title="Sat: 1,230"></div>
+                                    <span class="bar-label">Sat</span>
+                                </div>
+                                <div class="chart-bar">
+                                    <div class="bar" style="height: 55%;" title="Sun: 1,560"></div>
+                                    <span class="bar-label">Sun</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Scanned Products -->
+                    <div class="analytics-card">
+                        <h3>Top Scanned Products</h3>
+                        <div class="product-rankings">
+                            <div class="ranking-item">
+                                <div class="rank-position">1</div>
+                                <div class="rank-details">
+                                    <p class="rank-name">iPhone 15 Pro</p>
+                                    <p class="rank-count">3,456 scans</p>
+                                </div>
+                                <div class="rank-bar">
+                                    <div class="bar-fill" style="width: 100%;"></div>
+                                </div>
+                            </div>
+                            <div class="ranking-item">
+                                <div class="rank-position">2</div>
+                                <div class="rank-details">
+                                    <p class="rank-name">Air Max 90</p>
+                                    <p class="rank-count">2,145 scans</p>
+                                </div>
+                                <div class="rank-bar">
+                                    <div class="bar-fill" style="width: 62%;"></div>
+                                </div>
+                            </div>
+                            <div class="ranking-item">
+                                <div class="rank-position">3</div>
+                                <div class="rank-details">
+                                    <p class="rank-name">Galaxy S24</p>
+                                    <p class="rank-count">1,890 scans</p>
+                                </div>
+                                <div class="rank-bar">
+                                    <div class="bar-fill" style="width: 55%;"></div>
+                                </div>
+                            </div>
+                            <div class="ranking-item">
+                                <div class="rank-position">4</div>
+                                <div class="rank-details">
+                                    <p class="rank-name">Canon EOS R5</p>
+                                    <p class="rank-count">1,234 scans</p>
+                                </div>
+                                <div class="rank-bar">
+                                    <div class="bar-fill" style="width: 36%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scan Status Distribution -->
+                    <div class="analytics-card">
+                        <h3>Scan Status Distribution</h3>
+                        <div class="pie-chart">
+                            <div class="pie-slice" style="--angle: 270deg; --bg: linear-gradient(135deg, #10b981 0%, #059669 100%);"></div>
+                            <div class="pie-text">
+                                <p class="pie-genuine">17,845</p>
+                                <p class="pie-label">Genuine Scans</p>
+                            </div>
+                        </div>
+                        <div class="legend">
+                            <div class="legend-item">
+                                <span class="legend-color genuine"></span>
+                                <span>Genuine: 96.2%</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color fraud"></span>
+                                <span>Fraud: 3.8%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Daily Scan Stats -->
+                    <div class="analytics-card">
+                        <h3>Daily Scan Statistics</h3>
+                        <div class="stats-list">
+                            <div class="stat-row">
+                                <span class="stat-label">Today's Scans</span>
+                                <span class="stat-value">2,145</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">This Week</span>
+                                <span class="stat-value">14,235</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">This Month</span>
+                                <span class="stat-value">52,340</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">Average Daily</span>
+                                <span class="stat-value">1,789</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Page -->
+            <section id="settings-page" class="page">
+                <div class="page-header">
+                    <h2>Settings</h2>
+                </div>
+
+                <div class="settings-container">
+                    <!-- Company Profile -->
+                    <div class="settings-card">
+                        <div class="settings-header">
+                            <h3>Company Profile</h3>
+                        </div>
+                        <form class="settings-form">
+                            <div class="form-group">
+                                <label>Company Name</label>
+                                <input type="text" value="CrypVeri Premium" placeholder="Enter company name">
+                            </div>
+                            <div class="form-group">
+                                <label>Company Registration Number</label>
+                                <input type="text" value="REG-2023-001234" placeholder="Enter registration number">
+                            </div>
+                            <div class="form-group">
+                                <label>Industry</label>
+                                <select>
+                                    <option>Technology</option>
+                                    <option>Fashion</option>
+                                    <option>Luxury Goods</option>
+                                    <option>Pharmaceuticals</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Website</label>
+                                <input type="url" value="https://www.cryptveri.com" placeholder="Enter website URL">
+                            </div>
+                            <div class="form-group">
+                                <label>Company Description</label>
+                                <textarea placeholder="Enter company description">Leading provider of product authenticity verification solutions.</textarea>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Email & Account -->
+                    <div class="settings-card">
+                        <div class="settings-header">
+                            <h3>Email & Account</h3>
+                        </div>
+                        <form class="settings-form">
+                            <div class="form-group">
+                                <label>Primary Email</label>
+                                <input type="email" value="john.brand@cryptveri.com" placeholder="Enter primary email">
+                            </div>
+                            <div class="form-group">
+                                <label>Backup Email</label>
+                                <input type="email" value="backup@cryptveri.com" placeholder="Enter backup email">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" value="+1 (555) 123-4567" placeholder="Enter phone number">
+                            </div>
+                            <div class="form-group">
+                                <label>Account Role</label>
+                                <select>
+                                    <option>Brand Manager</option>
+                                    <option>Admin</option>
+                                    <option>Analyst</option>
+                                </select>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Security Settings -->
+                    <div class="settings-card">
+                        <div class="settings-header">
+                            <h3>Security Settings</h3>
+                        </div>
+                        <div class="security-settings">
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <p class="security-label">Two-Factor Authentication</p>
+                                    <p class="security-desc">Add an extra layer of security to your account</p>
+                                </div>
+                                <button class="btn-secondary">Enable</button>
+                            </div>
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <p class="security-label">Change Password</p>
+                                    <p class="security-desc">Update your account password</p>
+                                </div>
+                                <button class="btn-secondary">Change</button>
+                            </div>
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <p class="security-label">Active Sessions</p>
+                                    <p class="security-desc">Manage your active sessions across devices</p>
+                                </div>
+                                <button class="btn-secondary">Manage</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notification Preferences -->
+                    <div class="settings-card">
+                        <div class="settings-header">
+                            <h3>Notification Preferences</h3>
+                        </div>
+                        <div class="preferences-list">
+                            <div class="preference-item">
+                                <div class="preference-info">
+                                    <p class="preference-label">Fraud Alerts</p>
+                                    <p class="preference-desc">Receive alerts when duplicate/fraud detected</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="preference-item">
+                                <div class="preference-info">
+                                    <p class="preference-label">Daily Reports</p>
+                                    <p class="preference-desc">Receive daily scan activity reports</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="preference-item">
+                                <div class="preference-info">
+                                    <p class="preference-label">Weekly Summary</p>
+                                    <p class="preference-desc">Receive weekly performance summary</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="preference-item">
+                                <div class="preference-info">
+                                    <p class="preference-label">Product Updates</p>
+                                    <p class="preference-desc">Receive updates about new features</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Save Button -->
+                    <div class="settings-actions">
+                        <button class="btn-primary">
+                            <i class="fas fa-save"></i>
+                            <span>Save Changes</span>
+                        </button>
+                        <button class="btn-secondary">
+                            <span>Cancel</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
